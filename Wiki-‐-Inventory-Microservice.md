@@ -149,7 +149,9 @@ Add a new api InventoryController.cs for the inventory stocks
 <img width="739" alt="image" src="https://github.com/jayamoorthi/InventoryMicro/assets/41425769/7c6fbb94-b36c-49dd-87dc-94a85cefe3b1">
 
 
-`public class InventoryController : ControllerBase`
+` [Route("api/[controller]")]`
+    `[ApiController]`
+    `public class InventoryController : ControllerBase`
     `{`
         `private readonly ProducerService _producerService;`
         `private readonly IConfiguration _configuration;`
@@ -173,7 +175,6 @@ Add a new api InventoryController.cs for the inventory stocks
     `}`
 
 
-
 ### Domain Models in Domain Project
 
 
@@ -186,6 +187,7 @@ Add a new api InventoryController.cs for the inventory stocks
         `public int Id { get; set; }`
     `}`
 
+
 ### InventoryStock.cs : 
 
 `public class InventoryStock : BaseEntity`
@@ -197,8 +199,10 @@ Add a new api InventoryController.cs for the inventory stocks
         `public DateTimeOffset UpdatedAt { get; set; } = DateTimeOffset.Now;`
     `}`
 
+
    EntityTypeConfiguration using Fluent Validation in Infrastructure Project
 
+  ### InventoryStockEntityConfiguration.cs : 
 
   `public class InventoryStockEntityConfiguration : IEntityTypeConfiguration<InventoryStock>`
     `{`
@@ -217,6 +221,10 @@ Add a new api InventoryController.cs for the inventory stocks
 
 Add Interfaces and Services folder for abstraction layer accessing through DI in application
 InventoryDbContext.cs class to inherit base dbcontext from EntityFrameworkCore library. 
+
+
+
+
 
 
    ` public class InventoryDbContext : DbContext`
@@ -262,8 +270,9 @@ BackgroundService running for consumer receiving message from kafka broker queue
  
 ![image](https://github.com/jayamoorthi/InventoryMicro/assets/41425769/e203800e-8d1a-4f30-8dc1-c37ff7046625)
 
+### BackgroundConsumerService.cs:
 
-`public class BackgroundConsumerService : BackgroundService`
+` public class BackgroundConsumerService : BackgroundService`
     `{`
         `private readonly IConfiguration _configuration;`
         `private readonly ILogger<BackgroundConsumerService> _logger;`
@@ -290,6 +299,7 @@ BackgroundService running for consumer receiving message from kafka broker queue
         `{`
             `var topic = _configuration["Kafka:Topic"];`
             `_consumer.Subscribe(topic);`
+          `//  _logger.LogInformation($"event Topic:{_consumer.Name}");`
             `while (!stoppingToken.IsCancellationRequested)`
             `{`
                 `await ProcessKafkaMessage(stoppingToken);`
@@ -322,9 +332,6 @@ BackgroundService running for consumer receiving message from kafka broker queue
         `}`
 
     `}`
-`}`
-
-
 Configure DI services in the Program.cs file for AddHostedService<>() method. 
  
 ![image](https://github.com/jayamoorthi/InventoryMicro/assets/41425769/fb42f7a0-c669-417f-98a6-58f7dc8767ab)
