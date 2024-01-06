@@ -4,6 +4,12 @@ Welcome to the InventoryMicro wiki!
 
 Inventory Stock management application api for update/ delete stock of product.  To publish event through inventory api call actions, background service to perform backend logic update/delete of products stock from consumer event in the kafka broker message queue. 
 
+## Architecture :  
+
+![image](https://github.com/jayamoorthi/InventoryMicro/assets/41425769/daadfb99-c4ee-419e-a2cc-7123cfb7c188)
+
+ 
+ 
 To practical implementation following items need to Installation in your system. 
 
 * 	Visual Studio 2022 
